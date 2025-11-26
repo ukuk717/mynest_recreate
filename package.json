@@ -1,0 +1,28 @@
+{
+  "name": "mynest_recreate",
+  "version": "1.0.0",
+  "description": "MyNest local NAS controller prototype",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ukuk717/mynest_recreate.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ukuk717/mynest_recreate/issues"
+  },
+  "homepage": "https://github.com/ukuk717/mynest_recreate#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.1.0",
+    "fs-extra": "^11.3.2",
+    "helmet": "^8.1.0",
+    "node-disk-info": "^1.3.0",
+    "uuid": "^13.0.0"
+  }
+}

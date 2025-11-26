@@ -1,0 +1,145 @@
+{
+  "users": [
+    {
+      "id": "399e93a1-d1b8-4a95-a682-5047e8db5eb9",
+      "username": "admin",
+      "role": "admin",
+      "passwordHash": "$2b$10$7HNVKtZaC6STrlLT1Fo5X.mro/PaNlZDMlr8ifzKxn3LUz.FvnI..",
+      "requiresPasswordChange": true,
+      "secretQuestion": null,
+      "secretAnswerHash": null,
+      "notifications": {
+        "enabled": true,
+        "forceCritical": true
+      },
+      "createdAt": "2025-11-26T09:39:07.149Z",
+      "updatedAt": "2025-11-26T09:39:07.149Z"
+    }
+  ],
+  "sessions": [
+    {
+      "token": "64699eed-d6de-4760-b4be-dce22f7c145e",
+      "userId": "399e93a1-d1b8-4a95-a682-5047e8db5eb9",
+      "ip": "192.168.1.7",
+      "createdAt": "2025-11-26T09:41:44.005Z"
+    },
+    {
+      "token": "9e3b2c2a-3f8b-4fa7-bd57-1238243b863a",
+      "userId": "399e93a1-d1b8-4a95-a682-5047e8db5eb9",
+      "ip": "192.168.1.7",
+      "createdAt": "2025-11-26T10:01:54.359Z"
+    },
+    {
+      "token": "0431c6f3-0f54-4bb2-abb9-b1f7064f18f3",
+      "userId": "399e93a1-d1b8-4a95-a682-5047e8db5eb9",
+      "ip": "192.168.1.7",
+      "createdAt": "2025-11-26T11:22:36.628Z"
+    }
+  ],
+  "storages": [
+    {
+      "id": "system",
+      "name": "System SSD",
+      "type": "system",
+      "capacityBytes": 68719476736,
+      "usedBytes": 8589934592,
+      "status": "mounted",
+      "smart": {
+        "enabled": true,
+        "notifyUsers": true,
+        "frequencyHours": 24,
+        "lastCheckAt": null,
+        "lastStatus": "unknown"
+      },
+      "raid": {
+        "enabled": false,
+        "level": null,
+        "members": [],
+        "healthy": true
+      },
+      "lastSmartNotificationAt": null
+    },
+    {
+      "id": "data",
+      "name": "Data HDD",
+      "type": "data",
+      "capacityBytes": 1099511627776,
+      "usedBytes": 0,
+      "status": "mounted",
+      "smart": {
+        "enabled": true,
+        "notifyUsers": true,
+        "frequencyHours": 24,
+        "lastCheckAt": null,
+        "lastStatus": "unknown"
+      },
+      "raid": {
+        "enabled": false,
+        "level": null,
+        "members": [],
+        "healthy": true
+      },
+      "lastSmartNotificationAt": null
+    },
+    {
+      "id": "backup",
+      "name": "Backup Drive",
+      "type": "backup",
+      "capacityBytes": 549755813888,
+      "usedBytes": 0,
+      "status": "mounted",
+      "smart": {
+        "enabled": true,
+        "notifyUsers": true,
+        "frequencyHours": 24,
+        "lastCheckAt": null,
+        "lastStatus": "unknown"
+      },
+      "raid": {
+        "enabled": false,
+        "level": null,
+        "members": [],
+        "healthy": true
+      },
+      "lastSmartNotificationAt": null
+    }
+  ],
+  "shares": [],
+  "backups": [],
+  "notifications": [],
+  "logs": [
+    {
+      "id": "ac7f6c0b-f4c5-439c-a19f-df57acaefade",
+      "level": "info",
+      "message": "User admin logged in",
+      "timestamp": "2025-11-26T11:22:36.629Z"
+    },
+    {
+      "id": "2d72dd77-975c-4b62-a6ec-d1c1c03604e1",
+      "level": "info",
+      "message": "User admin logged in",
+      "timestamp": "2025-11-26T10:01:54.360Z"
+    },
+    {
+      "id": "1165fe75-0ec1-480f-8823-1b56c30abc90",
+      "level": "info",
+      "message": "User admin logged in",
+      "timestamp": "2025-11-26T09:41:44.006Z"
+    },
+    {
+      "id": "1c1abcce-9a1f-4ad1-8806-c796f7efa7a7",
+      "level": "info",
+      "message": "User admin logged in",
+      "timestamp": "2025-11-26T09:39:44.774Z"
+    }
+  ],
+  "usageThresholds": {
+    "user": {},
+    "share": {}
+  },
+  "security": {
+    "adminPasswordChanged": false,
+    "recoveryTokens": []
+  },
+  "lastScanAt": null
+}

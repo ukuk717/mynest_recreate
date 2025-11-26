@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MyNest WebUI</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">ローカルNASコントローラ</p>
+          <h1>MyNest WebUI</h1>
+          <p class="subtitle">
+            ストレージ・共有フォルダ・バックアップ・通知をブラウザから管理。admin とユーザーで機能を分離。
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button class="ghost" id="demo-health">ヘルスチェック</button>
+          <span class="pill accent" id="status-chip">未ログイン</span>
+        </div>
+      </header>
+
+      <main>
+        <section id="auth-panel" class="card">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">サインイン</p>
+              <h2>資格情報を入力</h2>
+            </div>
+            <p class="muted">admin 初期パスワードは <code>ChangeMeNow!</code>（起動後に変更してください）</p>
+          </div>
+          <form id="login-form" class="stack">
+            <label class="field">
+              <span>ユーザー名</span>
+              <input type="text" id="username" name="username" autocomplete="username" required />
+            </label>
+            <label class="field">
+              <span>パスワード</span>
+              <input type="password" id="password" name="password" autocomplete="current-password" required />
+            </label>
+            <div class="actions">
+              <button type="submit" class="primary">ログイン</button>
+              <span class="muted small" id="login-error"></span>
+            </div>
+          </form>
+        </section>
+
+        <section id="main-panel" class="hidden">
+          <section class="card" id="pw-panel">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">パスワード変更</p>
+                <h2>初回ログイン時のパスワード更新が必要です</h2>
+              </div>
+            </div>
+            <form id="pw-form" class="grid">
+              <label class="field">
+                <span>現在のパスワード</span>
+                <input type="password" id="pw-current" autocomplete="current-password" required />
+              </label>
+              <label class="field">
+                <span>新しいパスワード</span>
+                <input type="password" id="pw-new" autocomplete="new-password" required />
+              </label>
+              <label class="field">
+                <span>新しいパスワード（確認）</span>
+                <input type="password" id="pw-confirm" autocomplete="new-password" required />
+              </label>
+              <div class="actions">
+                <button type="submit" class="primary">パスワードを変更</button>
+                <span class="muted small" id="pw-result"></span>
+              </div>
+            </form>
+          </section>
+
+          <div class="toolbar card">
+            <div>
+              <p class="eyebrow">サマリー</p>
+              <h2 id="welcome-text">ようこそ</h2>
+            </div>
+            <div class="toolbar-actions">
+              <button class="ghost" id="refresh-btn">再読込</button>
+              <button class="ghost" id="logout-btn">ログアウト</button>
+            </div>
+          </div>
+
+          <section class="grid">
+            <article class="card" id="usage-card">
+              <div class="card-header">
+                <p class="eyebrow">ストレージ使用率</p>
+                <h3>利用状況</h3>
+              </div>
+              <div class="actions" style="margin-bottom:8px;">
+                <button class="ghost" id="detect-storage-btn">実容量を自動取得（admin）</button>
+              </div>
+              <div id="usage-list" class="list"></div>
+            </article>
+
+            <article class="card" id="notifications-card">
+              <div class="card-header">
+                <p class="eyebrow">通知</p>
+                <h3>最新メッセージ</h3>
+              </div>
+              <div id="notifications-list" class="list"></div>
+            </article>
+
+            <article class="card" id="backup-card">
+              <div class="card-header">
+                <p class="eyebrow">バックアップ</p>
+                <h3>ジョブ一覧</h3>
+              </div>
+              <div id="backup-list" class="list"></div>
+            </article>
+          </section>
+
+          <section class="card" id="share-panel">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">共有フォルダ</p>
+                <h3>共有とファイル</h3>
+              </div>
+              <div class="actions">
+                <label class="field inline">
+                  <span>検索</span>
+                  <input type="search" id="share-search" placeholder="ファイル名を検索" />
+                </label>
+              </div>
+            </div>
+            <div id="share-list" class="list"></div>
+            <div id="share-detail" class="detail"></div>
+          </section>
+
+          <section class="card" id="admin-panel">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">管理者</p>
+                <h3>ユーザー・共有作成とログ</h3>
+              </div>
+            </div>
+            <div class="grid admin-grid">
+              <div>
+                <h4>管理者がユーザー作成</h4>
+                <form id="create-user-form" class="stack">
+                  <label class="field">
+                    <span>ユーザー名</span>
+                    <input type="text" id="new-username" autocomplete="off" required />
+                  </label>
+                  <label class="field">
+                    <span>パスワード</span>
+                    <input type="password" id="new-password" autocomplete="new-password" required />
+                  </label>
+                  <label class="field">
+                    <span>ロール</span>
+                    <select id="new-role">
+                      <option value="user">user</option>
+                      <option value="admin">admin</option>
+                    </select>
+                  </label>
+                  <button type="submit" class="primary">ユーザー作成</button>
+                  <span class="muted small" id="create-user-result"></span>
+                </form>
+              </div>
+              <div>
+                <h4>共有を作成</h4>
+                <form id="create-share-form" class="stack">
+                  <label class="field">
+                    <span>共有名</span>
+                    <input type="text" id="share-name" required />
+                  </label>
+                  <label class="field">
+                    <span>オーナー</span>
+                    <select id="share-owner"></select>
+                  </label>
+                  <label class="field">
+                    <span>クオータ(GB)</span>
+                    <input type="number" id="share-quota" min="1" placeholder="空欄ならストレージ全体" />
+                  </label>
+                  <button type="submit" class="primary">作成</button>
+                  <span class="muted small" id="create-share-result"></span>
+                </form>
+              </div>
+              <div>
+                <h4>UIログ</h4>
+                <div id="log-list" class="list"></div>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
